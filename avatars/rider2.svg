@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="50%">
+      <stop offset="0%" stop-color="#2d1a3a"/>
+      <stop offset="100%" stop-color="#18091f"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="url(#bg2)"/>
+  <!-- body -->
+  <ellipse cx="100" cy="178" rx="60" ry="40" fill="#6a2a6e"/>
+  <!-- neck -->
+  <rect x="88" y="130" width="24" height="22" rx="6" fill="#e8c99a"/>
+  <!-- head -->
+  <ellipse cx="100" cy="105" rx="38" ry="42" fill="#e8c99a"/>
+  <!-- hair  blond, swept -->
+  <ellipse cx="100" cy="70" rx="40" ry="16" fill="#c8a020"/>
+  <rect x="60" y="70" width="80" height="14" fill="#c8a020"/>
+  <!-- side hair -->
+  <path d="M62,70 Q55,90 60,108" fill="#c8a020" stroke="#c8a020" stroke-width="2"/>
+  <path d="M138,70 Q145,90 140,108" fill="#c8a020" stroke="#c8a020" stroke-width="2"/>
+  <!-- ears -->
+  <ellipse cx="62" cy="108" rx="8" ry="10" fill="#d4b080"/>
+  <ellipse cx="138" cy="108" rx="8" ry="10" fill="#d4b080"/>
+  <!-- eyes  blue -->
+  <ellipse cx="85"  cy="104" rx="8" ry="7" fill="#fff"/>
+  <ellipse cx="115" cy="104" rx="8" ry="7" fill="#fff"/>
+  <circle  cx="87"  cy="105" r="5" fill="#2a6abf"/>
+  <circle  cx="117" cy="105" r="5" fill="#2a6abf"/>
+  <circle  cx="89"  cy="103" r="2" fill="#fff"/>
+  <circle  cx="119" cy="103" r="2" fill="#fff"/>
+  <!-- eyebrows  blond -->
+  <path d="M78,95 Q85,90 92,95" fill="none" stroke="#c8a020" stroke-width="3" stroke-linecap="round"/>
+  <path d="M108,95 Q115,90 122,95" fill="none" stroke="#c8a020" stroke-width="3" stroke-linecap="round"/>
+  <!-- nose -->
+  <path d="M100,108 L96,120 Q100,124 104,120 Z" fill="#d4b080"/>
+  <!-- smile + dimple -->
+  <path d="M86,132 Q100,143 114,132" fill="none" stroke="#c09060" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="86" cy="133" r="2" fill="#c09060" opacity="0.5"/>
+  <circle cx="114" cy="133" r="2" fill="#c09060" opacity="0.5"/>
+  <!-- helmet hint -->
+  <path d="M65,88 Q65,55 100,52 Q135,55 135,88" fill="none" stroke="#f72585" stroke-width="4" opacity="0.5"/>
+</svg>

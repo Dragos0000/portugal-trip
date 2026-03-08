@@ -488,6 +488,103 @@ section:not(#hero) {
   100% { transform: translate(-15px, -20px) scale(2); opacity: 0; }
 }
 
+/* ── WEATHER ───────────────────────────────────────────────────── */
+#weather-section { max-width: 900px; }
+
+.weather-subtitle {
+  text-align: center;
+  color: rgba(255,255,255,0.35);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.8rem;
+}
+
+#weather-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.weather-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.weather-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+}
+.weather-card:first-child {
+  border-color: rgba(244,162,97,0.35);
+  background: rgba(244,162,97,0.06);
+}
+
+.wx-day {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--orange);
+  font-weight: 700;
+}
+.wx-icon  { font-size: 2.8rem; line-height: 1; }
+.wx-desc  { font-size: 0.8rem; color: rgba(255,255,255,0.5); text-align: center; }
+.wx-temps {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  margin-top: 0.2rem;
+}
+.wx-max { font-size: 1.6rem; font-weight: 800; color: #fff; }
+.wx-sep { color: rgba(255,255,255,0.25); font-size: 1rem; }
+.wx-min { font-size: 1rem; color: rgba(255,255,255,0.45); }
+
+.wx-details {
+  display: flex;
+  gap: 0.8rem;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.4);
+  margin-top: 0.1rem;
+}
+.wx-tip {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--yellow);
+  text-align: center;
+}
+
+.weather-loading {
+  grid-column: 1/-1;
+  text-align: center;
+  color: rgba(255,255,255,0.3);
+  font-style: italic;
+  padding: 2rem;
+}
+.weather-error {
+  grid-column: 1/-1;
+  text-align: center;
+  color: var(--red);
+  font-size: 0.9rem;
+}
+
+#weather-updated {
+  text-align: center;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.2);
+  margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+  #weather-grid { grid-template-columns: 1fr; }
+}
+
 /* ── FOOTER ────────────────────────────────────────────────────── */
 footer {
   text-align: center;

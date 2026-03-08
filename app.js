@@ -242,3 +242,110 @@ setTimeout(() => {
   const overlay = document.getElementById('arrived-overlay');
   if (overlay && overlay.style.display !== 'none') spawnConfetti();
 }, 100);
+
+/* ── WEATHER — Open-Meteo (free, no API key) ─────────────────────
+   Santarém, Portugal: lat 39.2369, lon -8.6878
+   ──────────────────────────────────────────────────────────────── */
+const WEATHER_URL =
+  'https://api.open-meteo.com/v1/forecast' +
+  '?latitude=39.2369&longitude=-8.6878' +
+  '&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_sum,windspeed_10m_max' +
+  '&timezone=Europe%2FLisbon' +
+  '&forecast_days=3';
+
+const WMO_ICONS = {
+  0:  { icon: '☀️',  label: 'Clear sky' },
+  1:  { icon: '🌤️', label: 'Mainly clear' },
+  2:  { icon: '⛅',  label: 'Partly cloudy' },
+  3:  { icon: '☁️',  label: 'Overcast' },
+  45: { icon: '🌫️', label: 'Foggy' },
+  48: { icon: '🌫️', label: 'Icy fog' },
+  51: { icon: '🌦️', label: 'Light drizzle' },
+  53: { icon: '🌦️', label: 'Drizzle' },
+  55: { icon: '🌧️', label: 'Heavy drizzle' },
+  61: { icon: '🌧️', label: 'Light rain' },
+  63: { icon: '🌧️', label: 'Rain' },
+  65: { icon: '🌧️', label: 'Heavy rain' },
+  71: { icon: '🌨️', label: 'Light snow' },
+  73: { icon: '🌨️', label: 'Snow' },
+  75: { icon: '❄️',  label: 'Heavy snow' },
+  80: { icon: '🌦️', label: 'Rain showers' },
+  81: { icon: '🌧️', label: 'Heavy showers' },
+  82: { icon: '⛈️',  label: 'Violent showers' },
+  95: { icon: '⛈️',  label: 'Thunderstorm' },
+  96: { icon: '⛈️',  label: 'Thunderstorm + hail' },
+  99: { icon: '⛈️',  label: 'Thunderstorm + hail' },
+};
+
+function wmo(code) {
+  return WMO_ICONS[code] || { icon: '🌡️', label: `Code ${code}` };
+}
+
+function weatherDayLabel(dateStr) {
+  const d = new Date(dateStr + 'T12:00:00');
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const diff = Math.round((d - today) / 86400000);
+  if (diff === 0) return 'Today';
+  if (diff === 1) return 'Tomorrow';
+  return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
+}
+
+async function fetchWeather() {
+  const grid = document.getElementById('weather-grid');
+  try {
+    const res  = await fetch(WEATHER_URL);
+    const data = await res.json();
+    const d    = data.daily;
+
+    grid.innerHTML = '';
+
+    for (let i = 0; i < 3; i++) {
+      const w     = wmo(d.weathercode[i]);
+      const label = weatherDayLabel(d.time[i]);
+      const max   = Math.round(d.temperature_2m_max[i]);
+      const min   = Math.round(d.temperature_2m_min[i]);
+      const rain  = d.precipitation_sum[i].toFixed(1);
+      const wind  = Math.round(d.windspeed_10m_max[i]);
+
+      // riding tip
+      let tip = '';
+      if (d.weathercode[i] <= 1 && max >= 15) tip = '🤙 Great riding day!';
+      else if (d.weathercode[i] <= 3 && max >= 10) tip = '👍 Decent riding';
+      else if (d.precipitation_sum[i] > 5) tip = '🌧️ Pack the rain gear';
+      else if (wind > 50) tip = '💨 Hold on tight';
+      else tip = '🧤 Layer up';
+
+      const card = document.createElement('div');
+      card.className = 'weather-card';
+      card.innerHTML = `
+        <div class="wx-day">${label}</div>
+        <div class="wx-icon">${w.icon}</div>
+        <div class="wx-desc">${w.label}</div>
+        <div class="wx-temps">
+          <span class="wx-max">${max}°C</span>
+          <span class="wx-sep">/</span>
+          <span class="wx-min">${min}°C</span>
+        </div>
+        <div class="wx-details">
+          <span title="Precipitation">💧 ${rain} mm</span>
+          <span title="Max wind">💨 ${wind} km/h</span>
+        </div>
+        <div class="wx-tip">${tip}</div>
+      `;
+      grid.appendChild(card);
+    }
+
+    const now = new Date();
+    const updEl = document.getElementById('weather-updated');
+    if (updEl) updEl.textContent =
+      `Last updated: ${now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
+
+  } catch (e) {
+    grid.innerHTML = '<p class="weather-error">Could not load forecast — check your connection.</p>';
+  }
+}
+
+// fetch on load, then refresh every 30 minutes
+fetchWeather();
+setInterval(fetchWeather, 30 * 60 * 1000);

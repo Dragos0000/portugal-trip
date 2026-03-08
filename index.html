@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portugal, We Are Coming! 🏍️</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ HERO / MAP SECTION -->
+  <section id="hero">
+    <div id="map-container">
+      <svg id="europe-map" viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- ── simplified europe landmass shapes ── -->
+        <!-- Iberian Peninsula -->
+        <path class="land" d="M130,430 L145,400 L170,390 L200,385 L225,370 L240,380 L255,370 L265,385 L260,410 L245,430 L230,450 L210,460 L185,465 L160,455 Z"/>
+        <!-- France -->
+        <path class="land" d="M200,310 L230,295 L270,290 L300,300 L315,320 L320,345 L300,365 L265,385 L240,380 L225,370 L200,385 L185,370 L175,350 L185,325 Z"/>
+        <!-- UK + Ireland rough -->
+        <path class="land" d="M165,190 L180,175 L200,170 L215,180 L220,200 L210,220 L195,230 L175,225 L160,210 Z"/>
+        <path class="land" d="M135,200 L148,190 L155,205 L148,218 L135,215 Z"/>
+        <!-- Benelux + Germany -->
+        <path class="land" d="M270,200 L310,190 L350,185 L390,195 L410,220 L405,250 L385,265 L350,270 L315,265 L285,255 L265,235 L260,215 Z"/>
+        <!-- Scandinavia rough -->
+        <path class="land" d="M310,60 L340,50 L375,55 L400,80 L410,110 L400,140 L380,160 L355,170 L330,165 L310,145 L300,115 L300,85 Z"/>
+        <path class="land" d="M280,80 L300,70 L310,90 L305,115 L290,130 L270,125 L260,105 L265,85 Z"/>
+        <!-- Italy -->
+        <path class="land" d="M310,320 L340,310 L365,315 L380,335 L385,360 L375,390 L360,415 L345,430 L335,420 L330,395 L340,370 L335,345 L315,335 Z"/>
+        <!-- Eastern Europe rough -->
+        <path class="land" d="M405,250 L450,240 L500,245 L540,255 L560,275 L555,305 L535,325 L505,335 L475,330 L445,315 L420,295 L405,270 Z"/>
+        <!-- Romania rough -->
+        <path class="land" d="M500,245 L540,235 L575,240 L600,255 L610,275 L600,295 L575,305 L545,305 L515,295 L500,275 Z"/>
+        <!-- Spain lower continuation -->
+        <path class="land" d="M145,400 L170,390 L200,385 L185,370 L175,350 L160,360 L145,380 Z"/>
+        <!-- Portugal highlight -->
+        <path class="land portugal-land" d="M130,430 L145,400 L145,380 L160,360 L160,390 L155,415 L148,440 L138,450 Z"/>
+
+        <!-- ── ROUTES (dashed lines) ── -->
+        <!-- Manchester to Lisbon -->
+        <path id="route-manchester" class="route-line route-manchester" 
+              d="M192,200 C185,260 175,310 160,360 L148,440" 
+              fill="none"/>
+        <!-- Amsterdam to Lisbon -->
+        <path id="route-amsterdam" class="route-line route-amsterdam" 
+              d="M280,220 C260,270 230,320 200,370 L148,440" 
+              fill="none"/>
+        <!-- Bucharest to Lisbon -->
+        <path id="route-bucharest" class="route-line route-bucharest" 
+              d="M572,268 C520,280 440,310 360,360 L280,390 L200,420 L148,440" 
+              fill="none"/>
+
+        <!-- ── CITY DOTS ── -->
+        <g id="cities">
+          <!-- Manchester -->
+          <circle class="city-dot city-manchester" cx="192" cy="200" r="7"/>
+          <text class="city-label" x="200" y="196">Manchester</text>
+          <!-- Amsterdam -->
+          <circle class="city-dot city-amsterdam" cx="280" cy="220" r="7"/>
+          <text class="city-label" x="288" y="216">Amsterdam</text>
+          <!-- Bucharest -->
+          <circle class="city-dot city-bucharest" cx="572" cy="268" r="7"/>
+          <text class="city-label" x="580" y="264">Bucharest</text>
+          <!-- Lisbon star -->
+          <polygon id="lisbon-star" class="city-dot city-lisbon" 
+                   points="148,428 152,438 163,438 154,445 157,456 148,449 139,456 142,445 133,438 144,438"
+                   />
+          <text class="city-label lisbon-label" x="164" y="452">Lisbon ✈</text>
+        </g>
+
+        <!-- ── ANIMATED PLANES ── -->
+        <g id="plane-manchester" class="plane" style="display:none">
+          <text font-size="18" text-anchor="middle" dy="6">✈</text>
+        </g>
+        <g id="plane-amsterdam" class="plane" style="display:none">
+          <text font-size="18" text-anchor="middle" dy="6">✈</text>
+        </g>
+        <g id="plane-bucharest" class="plane" style="display:none">
+          <text font-size="18" text-anchor="middle" dy="6">✈</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- ── TITLE OVERLAY ── -->
+    <div id="hero-title">
+      <div class="fire-text">PORTUGAL, WE ARE COMING!</div>
+      <div class="subtitle subtitle-sorry">Bikes, Beers, Bad Choices &mdash; Obrigado Portugal, Sorry About Last Night.</div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ COUNTDOWN SECTION -->
+  <section id="countdown-section">
+    <div class="section-card">
+      <h2 id="countdown-heading">⏳ Time Until We Hit Lisbon</h2>
+      <div id="countdown-timer">
+        <div class="time-block"><span id="cd-days">--</span><label>Days</label></div>
+        <div class="time-sep">:</div>
+        <div class="time-block"><span id="cd-hours">--</span><label>Hours</label></div>
+        <div class="time-sep">:</div>
+        <div class="time-block"><span id="cd-mins">--</span><label>Mins</label></div>
+        <div class="time-sep">:</div>
+        <div class="time-block"><span id="cd-secs">--</span><label>Secs</label></div>
+      </div>
+      <p id="arrival-date-text">Arriving: <strong id="arrival-display">--</strong></p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ RIDERS SECTION -->
+  <section id="riders-section">
+    <h2 class="section-title">The Crew</h2>
+    <div id="riders-grid">
+
+      <div class="rider-card" data-city="Manchester">
+        <div class="rider-avatar">
+          <!-- Replace src with real photo later -->
+          <img src="avatars/rider1.svg" alt="Rider 1" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="avatar-placeholder" style="display:none">
+            <span class="avatar-initials">?</span>
+          </div>
+        </div>
+        <div class="rider-info">
+          <h3 class="rider-name">Rider One</h3>
+          <p class="rider-nickname">"Fragile Shoulders"</p>
+          <p class="rider-origin">✈ Manchester, UK</p>
+          <p class="rider-bike">🏍️ TBA</p>
+        </div>
+        <div class="rider-flag">🇬🇧</div>
+      </div>
+
+      <div class="rider-card" data-city="Amsterdam">
+        <div class="rider-avatar">
+          <img src="avatars/rider2.svg" alt="Rider 2" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="avatar-placeholder" style="display:none">
+            <span class="avatar-initials">?</span>
+          </div>
+        </div>
+        <div class="rider-info">
+          <h3 class="rider-name">Rider Two</h3>
+          <p class="rider-nickname">"Birchy"</p>
+          <p class="rider-origin">✈ Amsterdam, NL</p>
+          <p class="rider-bike">🏍️ TBA</p>
+        </div>
+        <div class="rider-flag">🇳🇱</div>
+      </div>
+
+      <div class="rider-card" data-city="Bucharest">
+        <div class="rider-avatar">
+          <img src="avatars/rider3.svg" alt="Rider 3" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="avatar-placeholder" style="display:none">
+            <span class="avatar-initials">?</span>
+          </div>
+        </div>
+        <div class="rider-info">
+          <h3 class="rider-name">Rider Three</h3>
+          <p class="rider-nickname">"Jerry Can"</p>
+          <p class="rider-origin">✈ Bucharest, RO</p>
+          <p class="rider-bike">🏍️ TBA</p>
+        </div>
+        <div class="rider-flag">🇷🇴</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ TRIP DAY TIMER + WHEELIE -->
+  <section id="trip-section">
+    <div class="section-card dark-card">
+      <h2 id="trip-heading">⏳ Time Until We Ride the Mighty Honda CRFs</h2>
+      <p class="trip-location-tag">📍 Santarém, Portugal &mdash; 13 March 2026, 10:00</p>
+      <div id="trip-timer">
+        <div class="time-block"><span id="tr-days">--</span><label>Days</label></div>
+        <div class="time-sep">:</div>
+        <div class="time-block"><span id="tr-hours">--</span><label>Hours</label></div>
+        <div class="time-sep">:</div>
+        <div class="time-block"><span id="tr-mins">--</span><label>Mins</label></div>
+        <div class="time-sep">:</div>
+        <div class="time-block"><span id="tr-secs">--</span><label>Secs</label></div>
+      </div>
+      <p id="trip-start-text">Kick-off: <strong id="trip-start-display">--</strong></p>
+      <p id="trip-pre-msg" class="pre-trip-msg">The CRFs are fuelled up and waiting in Santarém... 🤙</p>
+
+      <!-- WHEELIE ANIMATION TRACK -->
+      <div id="wheelie-track">
+        <div id="wheelie-road"></div>
+        <div id="biker-container">
+          <!-- SVG dirt bike + rider doing wheelie -->
+          <svg id="biker-svg" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- rear wheel -->
+            <circle class="wheel" cx="25" cy="78" r="18" fill="none" stroke="#333" stroke-width="4"/>
+            <circle cx="25" cy="78" r="6" fill="#555"/>
+            <!-- front wheel (lifted) -->
+            <circle class="wheel front-wheel" cx="88" cy="60" r="14" fill="none" stroke="#333" stroke-width="4"/>
+            <circle cx="88" cy="60" r="5" fill="#555"/>
+            <!-- frame -->
+            <line x1="25" y1="60" x2="55" y2="40" stroke="#e55" stroke-width="4" stroke-linecap="round"/>
+            <line x1="55" y1="40" x2="88" y2="48" stroke="#e55" stroke-width="4" stroke-linecap="round"/>
+            <line x1="25" y1="60" x2="55" y2="55" stroke="#c44" stroke-width="3"/>
+            <line x1="55" y1="55" x2="55" y2="40" stroke="#c44" stroke-width="3"/>
+            <!-- swingarm -->
+            <line x1="25" y1="60" x2="45" y2="55" stroke="#c44" stroke-width="3"/>
+            <!-- seat -->
+            <rect x="40" y="34" width="28" height="7" rx="3" fill="#222"/>
+            <!-- handlebars -->
+            <line x1="80" y1="38" x2="95" y2="32" stroke="#888" stroke-width="3" stroke-linecap="round"/>
+            <line x1="80" y1="38" x2="95" y2="42" stroke="#888" stroke-width="3" stroke-linecap="round"/>
+            <!-- rider body -->
+            <line x1="53" y1="40" x2="60" y2="18" stroke="#f90" stroke-width="5" stroke-linecap="round"/>
+            <!-- rider head (helmet) -->
+            <circle cx="60" cy="12" r="9" fill="#f90"/>
+            <rect x="53" y="8" width="14" height="8" rx="4" fill="#222"/>
+            <!-- rider arms -->
+            <line x1="60" y1="22" x2="82" y2="34" stroke="#f90" stroke-width="4" stroke-linecap="round"/>
+            <!-- exhaust smoke puffs -->
+            <circle class="smoke" cx="10" cy="70" r="4" fill="rgba(200,200,200,0.5)"/>
+            <circle class="smoke" cx="4"  cy="65" r="3" fill="rgba(200,200,200,0.4)"/>
+            <circle class="smoke" cx="-2" cy="62" r="2" fill="rgba(200,200,200,0.3)"/>
+          </svg>
+        </div>
+        <!-- dust particles -->
+        <div class="dust" id="dust1"></div>
+        <div class="dust" id="dust2"></div>
+        <div class="dust" id="dust3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ ARRIVED OVERLAY -->
+  <div id="arrived-overlay" style="display:none">
+    <div id="arrived-content">
+      <!-- confetti burst (CSS animated divs) -->
+      <div id="confetti-wrap" aria-hidden="true"></div>
+
+      <div id="arrived-text">
+        <div id="arrived-headline">WE MADE IT!</div>
+        <div id="arrived-sub">Boys, we're actually in <strong>Lisbon</strong> 🇵🇹</div>
+        <p id="arrived-body">
+          Three countries. Three flights. One absolute mission.<br>
+          The road brought us here — now let's taste Portugal.
+        </p>
+      </div>
+
+      <!-- animated beer -->
+      <div id="beer-wrap">
+        <svg id="beer-svg" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+          <!-- foam overflow -->
+          <ellipse id="foam-top" cx="62" cy="28" rx="28" ry="14" fill="#fff" opacity="0.95"/>
+          <ellipse cx="48" cy="24" rx="10" ry="8"  fill="#fff" opacity="0.9"/>
+          <ellipse cx="76" cy="22" rx="12" ry="9"  fill="#fff" opacity="0.85"/>
+          <ellipse cx="62" cy="18" rx="16" ry="10" fill="#fff"/>
+          <!-- handle -->
+          <path d="M90,60 Q115,60 115,80 Q115,100 90,100" fill="none" stroke="#c8860a" stroke-width="8" stroke-linecap="round"/>
+          <!-- glass body -->
+          <rect x="30" y="30" width="60" height="110" rx="8" fill="#f5c842" opacity="0.92"/>
+          <!-- liquid fill (amber) -->
+          <rect x="32" y="50" width="56" height="88" rx="6" fill="#d4860a" opacity="0.85"/>
+          <!-- foam line inside -->
+          <rect x="32" y="50" width="56" height="18" rx="4" fill="#fff" opacity="0.6"/>
+          <!-- bubbles -->
+          <circle class="bubble" cx="50" cy="120" r="3" fill="rgba(255,255,255,0.6)"/>
+          <circle class="bubble" cx="65" cy="100" r="2" fill="rgba(255,255,255,0.5)"/>
+          <circle class="bubble" cx="75" cy="130" r="2.5" fill="rgba(255,255,255,0.5)"/>
+          <circle class="bubble" cx="42" cy="90"  r="2"   fill="rgba(255,255,255,0.4)"/>
+          <circle class="bubble" cx="58" cy="75"  r="1.5" fill="rgba(255,255,255,0.5)"/>
+          <!-- glass shine -->
+          <rect x="36" y="55" width="8" height="60" rx="4" fill="rgba(255,255,255,0.18)"/>
+        </svg>
+        <div id="cheers-text">CHEERS! 🍻</div>
+      </div>
+
+      <p id="arrived-quote">"Life is short and the world is wide — ride it."</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ FOOTER -->
+  <footer>
+    <p>Portugal or Bust 2026 &mdash; Made with ❤️ and petrol fumes</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

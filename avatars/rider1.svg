@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="circle-clip1"><circle cx="100" cy="100" r="100"/></clipPath>
+    <radialGradient id="bg1" cx="50%" cy="50%">
+      <stop offset="0%" stop-color="#1a3a5c"/>
+      <stop offset="100%" stop-color="#0d1f30"/>
+    </radialGradient>
+  </defs>
+  <!-- background -->
+  <circle cx="100" cy="100" r="100" fill="url(#bg1)"/>
+  <!-- body / shirt -->
+  <ellipse cx="100" cy="175" rx="60" ry="40" fill="#2a4a6e"/>
+  <!-- neck -->
+  <rect x="88" y="130" width="24" height="22" rx="6" fill="#c68642"/>
+  <!-- head -->
+  <ellipse cx="100" cy="105" rx="38" ry="42" fill="#c68642"/>
+  <!-- hair -->
+  <ellipse cx="100" cy="72" rx="38" ry="18" fill="#3a2010"/>
+  <rect x="62" y="72" width="76" height="12" fill="#3a2010"/>
+  <!-- ears -->
+  <ellipse cx="62" cy="108" rx="8" ry="10" fill="#b5763a"/>
+  <ellipse cx="138" cy="108" rx="8" ry="10" fill="#b5763a"/>
+  <!-- eyes -->
+  <ellipse cx="85"  cy="105" rx="7" ry="7" fill="#fff"/>
+  <ellipse cx="115" cy="105" rx="7" ry="7" fill="#fff"/>
+  <circle  cx="87"  cy="106" r="5" fill="#3a2010"/>
+  <circle  cx="117" cy="106" r="5" fill="#3a2010"/>
+  <circle  cx="88"  cy="104" r="2" fill="#fff"/>
+  <circle  cx="118" cy="104" r="2" fill="#fff"/>
+  <!-- eyebrows -->
+  <path d="M78,96 Q85,91 92,96" fill="none" stroke="#3a2010" stroke-width="3" stroke-linecap="round"/>
+  <path d="M108,96 Q115,91 122,96" fill="none" stroke="#3a2010" stroke-width="3" stroke-linecap="round"/>
+  <!-- nose -->
+  <path d="M100,108 L95,122 Q100,126 105,122 Z" fill="#b5763a"/>
+  <!-- smile -->
+  <path d="M86,133 Q100,144 114,133" fill="none" stroke="#8a4a2a" stroke-width="3" stroke-linecap="round"/>
+  <!-- beard stubble -->
+  <ellipse cx="100" cy="138" rx="22" ry="8" fill="#6a3a1a" opacity="0.4"/>
+  <!-- helmet hint -->
+  <path d="M65,88 Q65,55 100,52 Q135,55 135,88" fill="none" stroke="#4cc9f0" stroke-width="4" opacity="0.5"/>
+</svg>
